@@ -1,15 +1,25 @@
 document.addEventListener('DOMContentLoaded', function(){
     const searchButton = document.getElementById('search-btn');
-    
+    const countryIn = document.getElementById('country-input');
+
     searchButton.addEventListener('click', () => {
         const country = document.getElementById('country-input').value;
         searchCountry(country);
     })
 
+    countryIn.addEventListener("keydown", (e) =>{
+        if(e.key === "Enter"){
+            const country = countryIn.value;
+            searchCountry(country);
+        }
+    })
     async function searchCountry(countryName) {
         const url = `https://restcountries.com/v3.1/name/${countryName}?fullText=true`
      
         try {
+            if(!countryName){
+                throw new Error("Enter country name")
+            }
             // Show loading spinner
             const spinner = document.getElementById('loading-spinner');
             spinner.style.display == 'block';
@@ -60,7 +70,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
         } catch (error) {
             // Show error message
-            console.error(`Error:${error}`);
+            document.getElementById('country-info').innerHTML = `<p class="error">${error.message}</p>`
         } finally {
             // Hide loading spinner
             spinner.style.display = 'none';
